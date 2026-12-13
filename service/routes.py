@@ -97,8 +97,16 @@ def update_accounts(account_id):
 ######################################################################
 # DELETE AN ACCOUNT
 ######################################################################
+@app.route("/accounts/<account_id>", methods=["DELETE"])
+def delete_accounts(account_id):
+    """Deletes an Account based on account_id"""
+    app.logger.info(f"Request to Delete an account with id {account_id}")
 
-# ... place you code here to DELETE an account ...
+    account = Account.find(account_id)
+    if account:
+        account.delete()
+
+    return " ", status.HTTP_204_NO_CONTENT
 
 
 ######################################################################
