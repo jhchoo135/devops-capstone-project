@@ -67,9 +67,16 @@ def create_accounts():
 ######################################################################
 # READ AN ACCOUNT
 ######################################################################
+@app.route("/accounts/<id>", methods=["GET"])
+def read_account(id):
+    """Gets details of an account via ID"""
+    app.logger.info(f"Request to Retrieve an account with id {id}")
 
-# ... place you code here to READ an account ...
+    account = Account.find(id)
+    if not account:
+        abort(status.HTTP_404_NOT_FOUND, f"{id} not found")
 
+    return account.serialize(), status.HTTP_200_OK
 
 ######################################################################
 # UPDATE AN EXISTING ACCOUNT
