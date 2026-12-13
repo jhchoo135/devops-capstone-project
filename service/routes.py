@@ -81,8 +81,17 @@ def read_account(id):
 ######################################################################
 # UPDATE AN EXISTING ACCOUNT
 ######################################################################
+@app.route("/accounts/<account_id>", methods=["PUT"])
+def update_accounts(account_id):
+    """Update an Account based on account_id"""
+    app.logger.info(f"Request to Update an account with id {account_id}")
 
-# ... place you code here to UPDATE an account ...
+    account = Account.find(account_id)
+    if not account:
+        abort(status.HTTP_404_NOT_FOUND, f"{account_id} not found")
+    account.deserialize(request.get_json())
+    account.update()
+    return account.serialize(), status.HTTP_200_OK
 
 
 ######################################################################
