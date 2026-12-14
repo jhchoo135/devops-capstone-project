@@ -138,7 +138,6 @@ class TestAccountService(TestCase):
 
     def test_update_account(self):
         """It should Update an existing Account"""
-        
         # create an Account to update
         test_account = AccountFactory()
         response = self.client.post(BASE_URL, json=test_account.serialize())
