@@ -1,5 +1,7 @@
 # DevOps Capstone Template
 
+![Build Status](https://github.com/jhchoo135/devops-capstone-project/actions/workflows/ci-build.yaml/badge.svg)
+
 Project Name: devops-capstone-project
 
 The description of the capstone project is as follows:

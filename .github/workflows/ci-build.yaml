@@ -10,7 +10,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu:latest
+    runs-on: ubuntu-latest
     container: python:3.9-slim
 
     services:
@@ -22,7 +22,7 @@ jobs:
           POSTGRES_PASSWORD: pgs3cr3t
           POSTGRES_DB: testdb
         options: >-
-          --heatlh-cmd pg_isready
+          --health-cmd pg_isready
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
